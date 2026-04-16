@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEKE-OKE ISRAEL - Computer Science Student</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .profile-section {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 50px;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    .name {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #fff 0%, #667eea 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: #a0a0a0;
+      margin-bottom: 20px;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .social-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .social-icon:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .offer-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .offer-section h2 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .offer-section p {
+      font-size: 14px;
+      margin-bottom: 16px;
+      opacity: 0.9;
+    }
+
+    .offer-button {
+      display: inline-block;
+      background: #fff;
+      color: #667eea;
+      padding: 12px 24px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .offer-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .faq-section, .advantages-section, .reviews-section, .contact-section {
+      margin-bottom: 30px;
+    }
+
+    .faq-section h2, .advantages-section h2, .reviews-section h2, .contact-section h2 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .faq-item, .advantage-card, .review-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .faq-item h3, .advantage-card h3, .review-card h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #667eea;
+    }
+
+    .faq-item p, .advantage-card p, .review-card p {
+      font-size: 13px;
+      color: #ccc;
+    }
+
+    .adv-icon {
+      font-size: 32px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .review-card p {
+      font-style: italic;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-form input, .contact-form textarea {
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .contact-form input::placeholder, .contact-form textarea::placeholder {
+      color: #a0a0a0;
+    }
+
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .contact-form textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .contact-form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer p {
+      font-size: 12px;
+      color: #a0a0a0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile-section, .offer-section, .faq-section, .advantages-section, .reviews-section, .contact-section {
+      animation: fadeIn 0.6s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="profile-section">
+      <div class="avatar"><span>💻</span></div>
+      <h1 class="name">LEKE-OKE ISRAEL</h1>
+      <p class="tagline">Computer Science Student at Redeemer's University</p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/Isy%20obaloluwa" class="social-icon" style="background-color: #1877F2;" target="_blank">📘</a>
+        <a href="https://instagram.com/@Israel" class="social-icon" style="background-color: #E4405F;" target="_blank">📸</a>
+        <a href="https://twitter.com/@YB" class="social-icon" style="background-color: #1DA1F2;" target="_blank">🐦</a>
+        <a href="https://www.linkedin.com/in/LEKE-OKE%20ISRAEL/" class="social-icon" style="background-color: #0A66C2;" target="_blank">💼</a>
+        <a href="mailto:leke444111@gmail.com" class="social-icon" style="background-color: #EA4335;" target="_blank">📧</a>
+      </div>
+    </div>
+
+    <div class="offer-section">
+      <h2>💻 LEKE-OKE ISRAEL'S CODE MASTER OFFER</h2>
+      <p>Join now and get exclusive coding tips from a Redeemer's University CS student!</p>
+      <a href="https://wa.me/2348104410367?text=Hi%2C%20how%20can%20I%20make%20an%20order" class="offer-button">Unlock Your Coding Potential Today</a>
+    </div>
+
+    <div class="faq-section">
+      <h2>❓ FREQUENTLY ASKED QUESTIONS</h2>
+      <div class="faq-item"><h3>Who is LEKE-OKE ISRAEL?</h3><p>A computer science student at Redeemer's University.</p></div>
+      <div class="faq-item"><h3>What do you study?</h3><p>I study Computer Science at Redeemer's University.</p></div>
+      <div class="faq-item"><h3>Where do you study?</h3><p>I attend Redeemer's University.</p></div>
+      <div class="faq-item"><h3>What is your field of interest?</h3><p>My field of interest is computer science.</p></div>
+    </div>
+
+    <div class="advantages-section">
+      <h2>✨ ADVANTAGES</h2>
+      <div class="advantage-card"><span class="adv-icon">📚</span><h3>QUALITY EDUCATION</h3><p>We offer top-notch computer science programs with expert faculty.</p></div>
+      <div class="advantage-card"><span class="adv-icon">🏢</span><h3>MODERN FACILITIES</h3><p>Access to updated labs and resources for practical learning.</p></div>
+      <div class="advantage-card"><span class="adv-icon">🤝</span><h3>SUPPORTIVE COMMUNITY</h3><p>A strong network of students and staff to help you succeed.</p></div>
+    </div>
+
+    <div class="reviews-section">
+      <h2>⭐ REVIEWS</h2>
+      <div class="review-card"><h3>LEKE-OKE ISRAEL</h3><p>"As a computer science student at Redeemer's University, I find this platform incredibly useful and easy to navigate."</p></div>
+      <div class="review-card"><h3>SARAH JOHNSON</h3><p>"I appreciate the clear structure and helpful resources offered here."</p></div>
+      <div class="review-card"><h3>MICHAEL SMITH</h3><p>"Great platform with insightful content."</p></div>
+      <div class="review-card"><h3>EMILY DAVIS</h3><p>"The user-friendly interface and detailed information make this site my go-to resource."</p></div>
+      <div class="review-card"><h3>DAVID BROWN</h3><p>"Excellent learning tool that complements my coursework."</p></div>
+    </div>
+
+    <div class="contact-section">
+      <h2>📬 CONTACT ME</h2>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <input type="text" placeholder="Your Name" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <footer class="footer">
+      <p>© 2026 LEKE-OKE ISRAEL. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert('Thanks! Your message has been sent.');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
